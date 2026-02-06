@@ -1,0 +1,38 @@
+{
+    "name": "GammPy Dev Container",
+    "build": {
+        "dockerfile": "Dockerfile"
+    },
+    "runArgs": [
+        "--gpus", "all",
+        "--shm-size", "2gb"
+    ],
+    "containerEnv": {
+        "NVIDIA_VISIBLE_DEVICES": "all",
+        "NVIDIA_DRIVER_CAPABILITIES": "all",
+        "DEEPFACE_HOME": "/root",
+        "TF_ENABLE_ONEDNN_OPTS": "0",
+        "TF_CPP_MIN_LOG_LEVEL": "3"
+    },
+    "features": {
+        "ghcr.io/jsburckhardt/devcontainer-features/uv:1": {}
+    },
+    "customizations": {
+        "vscode": {
+            "extensions": [
+                "ms-python.python",
+                "ms-python.vscode-pylance",
+                "ms-vscode-remote.remote-containers",
+                "redhat.vscode-yaml"
+            ],
+            "settings": {
+                "python.defaultInterpreterPath": ".venv/bin/python"
+            }
+        }
+    },
+    "forwardPorts": [8501],
+    "mounts": [
+        "source=${localWorkspaceFolder}/.deepface,target=/root/.deepface,type=bind"
+    ],
+    "postCreateCommand": "uv sync && uv pip install streamlit streamlit-webrtc deepface opencv-python tf-keras av"
+}

@@ -1,0 +1,48 @@
+# Virtual environments
+.venv/
+env/
+venv/
+
+# Byte-compiled / caches
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+
+# Notebooks
+.ipynb_checkpoints/
+
+# Model Files
+*.h5
+
+# Environment files
+.env
+.env.*
+
+# Editor / OS files
+.DS_Store
+.vscode/
+*.swp
+
+# Build / packaging
+build/
+dist/
+*.egg-info/
+pip-wheel-metadata/
+.eggs/
+
+# Test / coverage
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+
+# Tool caches
+.mypy_cache/
+.pyre/
+.hypothesis/
+
+# Databases / logs
+*.sqlite3
+*.db
+*.log
